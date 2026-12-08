@@ -155,7 +155,7 @@ All 15 automated test cases passed in the latest execution.
 
 The diagram below illustrates the complete testing workflow of the SauceDemo automation framework.
 
-![SauceDemo Test Automation Flowchart](screenshots/saucedemo-test-automation-flowchart.png)
+![SauceDemo Test Automation Flowchart](screenshots/SauceDemo%20Test%20Automation%20Flowchart.png)
 
 
 ## Test Reports
