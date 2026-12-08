@@ -1,0 +1,19 @@
+# Virtual Environment
+venv/
+.venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE
+.vscode/
+
+# Environment Variables
+.env
+
+# Test Reports
+allure-results/
+allure-report/
+drivers/chromedriver.exe
