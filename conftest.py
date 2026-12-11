@@ -102,26 +102,13 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import os
 import pytest
+from pathlib import Path
 
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
@@ -143,13 +130,22 @@ def driver():
 
         options = Options()
 
-        # Run Chrome in headless mode on GitHub Actions
         if os.getenv("CI") == "true":
+            # GitHub Actions (Ubuntu)
             options.add_argument("--headless=new")
             options.add_argument("--no-sandbox")
             options.add_argument("--disable-dev-shm-usage")
 
-        browser = webdriver.Chrome(options=options)
+            browser = webdriver.Chrome(options=options)
+
+        else:
+            # Local Windows
+            driver_path = Path(__file__).parent / "drivers" / "chromedriver.exe"
+            service = Service(executable_path=str(driver_path))
+            browser = webdriver.Chrome(
+                service=service,
+                options=options
+            )
 
     else:
         raise ValueError("Unsupported browser")
